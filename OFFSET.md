@@ -164,7 +164,7 @@ The requirement for a mandatory `OFFSET` clause can be mitigated by specifying a
 
 Note that the `OFFSET` and `FETCH` terms were added in SQLServer 2012.
 An alternative solution using ROWNUMBER() is available version 2005 and above.
-See [How to implement LIMIT with Microsoft SQL Server?](http://stackoverflow.com/a/603779)(stackoverflow.com)
+See [How to implement LIMIT with Microsoft SQL Server?](http://stackoverflow.com/a/603779) (stackoverflow.com)
 
     --
     -- ROW_NUMBER() (version > 2005)
@@ -212,10 +212,10 @@ See [How to implement LIMIT with Microsoft SQL Server?](http://stackoverflow.com
     na
 
 ### Summary
-As of version 11.2, Oracle does not provide direct support for LIMIT or OFFSET in the language.
+Oracle version 11 does not provide direct support for LIMIT or OFFSET.
 
 It is possible to implement the equivalent functionality using the system generated ROWNUM column.
-See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2006/06-sep/o56asktom-086197.html)
+See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2006/06-sep/o56asktom-086197.html) (oracle.com)
 
 ### Examples
     SELECT id, ra, decl FROM alpha_source ;
