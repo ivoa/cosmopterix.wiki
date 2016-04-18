@@ -14,7 +14,7 @@ Tests to verify that we can implement OFFSET on each of the platforms.
     [ORDER BY <sort_column>]
     [LIMIT <row_count> [OFFSET <row_offset>]]
 
-Both MySQL and MariaDB support OFFSET, as part of the LIMIT clause. If we don't have a LIMIT (ADQL TOP) in the query we can introduce an artificial LIMIT using a suitable large number, the TAP service MAXROWS + 1 is a good candidate, or the maximum value for a signed integer, 4294967295.
+Both MySQL and MariaDB support OFFSET, as part of the LIMIT clause. If we don't have a TOP limit in the ADQL query we can introduce an artificial LIMIT using a suitable large number, the vakue of MAXROWS + 1 from the TAP service is a good candidate or the maximum value for a signed integer, 4294967295.
 
 ### Examples
 
