@@ -1,7 +1,6 @@
 Tests to verify that we can implement OFFSET on each of the platforms.
 # PostgreSQL
 ### Version
-
 * PostgreSQL 9.4.7
 
 ### Definition
@@ -11,7 +10,6 @@ Tests to verify that we can implement OFFSET on each of the platforms.
     [OFFSET <row_offset>]
 
 ### Summary
-
 * `ORDER BY` is separate
 * `LIMIT` is separate
 * `OFFSET` is separate
@@ -19,7 +17,6 @@ Tests to verify that we can implement OFFSET on each of the platforms.
 PostgreSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
 
 ### Examples
-
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
     SELECT id, ra, decl FROM alpha_source OFFSET 10 ;
@@ -32,17 +29,14 @@ PostgreSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
 
 # MySQL/MariaDB
 ### Versions
-
 * MySQL 5.6.29
 * MariaDB 10.0.23
 
 ### Definition
-
     [ORDER BY <sort_column>]
     [LIMIT <row_count> [OFFSET <row_offset>]]
 
 ### Summary
-
 * `ORDER BY` is separate
 * `OFFSET` requires `LIMIT`
 
@@ -51,7 +45,6 @@ Both MySQL and MariaDB support `OFFSET`, as part of the `LIMIT` clause.
 If we don't have a `TOP` limit in the ADQL query we can introduce an artificial `LIMIT` using a suitable large number, the value of `(MAXROWS + 1)` from the TAP service is a good candidate, or the maximum value for a signed integer, 4294967295.
 
 ### Examples
-
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10,10 ;
@@ -64,19 +57,16 @@ If we don't have a `TOP` limit in the ADQL query we can introduce an artificial 
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 10 OFFSET 10 ;
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 4294967295 OFFSET 10 ;
 
-# Derby
+# Apache Derby
 ### Version
-
 * Derby 10.12.1.1
 
 ### Definition
-
     [ORDER BY <sort_column>]
     [OFFSET <row_offset> ROWS]
     [FETCH FIRST <row_count> ROWS ONLY]
 
 ### Summary
-
 * `ORDER BY` is separate
 * `OFFSET` is separate
 * `FETCH FIRST` is separate
@@ -84,7 +74,6 @@ If we don't have a `TOP` limit in the ADQL query we can introduce an artificial 
 Derby accepts `ORDER BY`, `OFFSET` and `FETCH FIRST` as separate elements.
 
 ### Examples
-
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source FETCH FIRST 10 ROWS ONLY ;
     SELECT id, ra, decl FROM alpha_source OFFSET 10 ROWS ;
@@ -97,17 +86,14 @@ Derby accepts `ORDER BY`, `OFFSET` and `FETCH FIRST` as separate elements.
 
 # HyperSQL
 ### Version
-
 * HSQLDB 2.3.3
 
 ### Definition
-
     [ORDER BY <sort_column>]
     [LIMIT <row_count>]
     [OFFSET <row_offset>]
 
 ### Summary
-
 * `ORDER BY` is separate
 * `LIMIT` is separate
 * `OFFSET` is separate
@@ -116,7 +102,6 @@ Derby accepts `ORDER BY`, `OFFSET` and `FETCH FIRST` as separate elements.
 HyperSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
 
 ### Examples
-
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
     SELECT id, ra, decl FROM alpha_source OFFSET 10 ;
@@ -131,15 +116,12 @@ HyperSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
 
 # SQLServer
 ### Version
-
 * SQLServer 2012 (SP1)
 
 ### Definition
-
     [ORDER BY <sort_column> [OFFSET <row_offset> ROWS [FETCH NEXT <row_count> ROWS ONLY]]]
 
 ### Summary
-
 * `ORDER BY` is separate
 * `OFFSET` requires `ORDER BY`
 * `FETCH NEXT` requires `OFFSET`
@@ -150,22 +132,19 @@ A query can have `ORDER BY` on its own, but `OFFSET` can only be used with an `O
 
 * `ORDER BY 1` is allowed
 
-An artificial `ORDER BY` clause can be created by using a nuumeric literal to select the sort column by number rather than by name.  
+An artificial `ORDER BY` clause can be created by using a numeric literal to select the sort column by number rather than by name.  
 
 * `OFFSET 0` is allowed
 
 The requirement for a mandatory `OFFSET` clause can be mitigated by specifying a zero offsets.
 
 ### Examples
-
-
     SELECT @@version ;
 
     -- Microsoft SQL Server 2012 (SP1) - 11.0.3000.0 (X64) 
     -- Oct 19 2012 13:38:57 
     -- Copyright (c) Microsoft Corporation
     -- Enterprise Edition (64-bit) on Windows NT 6.0 <X64> (Build 6002: Service Pack 2)
-
 
     SELECT id, ra, decl FROM alpha_source ;
     SELECT TOP 10 id, ra, decl FROM alpha_source ;
@@ -227,22 +206,18 @@ See [How to implement LIMIT with Microsoft SQL Server?](http://stackoverflow.com
 
 # Oracle
 ### Version
-
 * Oracle Database 11g Express Edition Release 11.2.0.2.0
 
 ### Definition
-
     na
 
 ### Summary
-
 As of version 11.2, Oracle does not provide direct support for LIMIT or OFFSET in the language.
 
 It is possible to implement the equivalent functionality using the system generated ROWNUM column.
 See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2006/06-sep/o56asktom-086197.html)
 
 ### Examples
-
     SELECT id, ra, decl FROM alpha_source ;
 
     SELECT
@@ -253,7 +228,6 @@ See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2
         )
     WHERE ROWNUM <= 10
     ;
-
 
     SELECT
         id, ra, decl
