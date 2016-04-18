@@ -31,17 +31,17 @@ PostgreSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 10 OFFSET 10 ;
 
 # MySQL/MariaDB
-## Versions
+### Versions
 
 * MySQL 5.6.29
 * MariaDB 10.0.23
 
-## Definition
+### Definition
 
     [ORDER BY <sort_column>]
     [LIMIT <row_count> [OFFSET <row_offset>]]
 
-## Summary
+### Summary
 
 * `ORDER BY` is separate
 * `OFFSET` requires `LIMIT`
@@ -50,7 +50,7 @@ Both MySQL and MariaDB support `OFFSET`, as part of the `LIMIT` clause.
 
 If we don't have a `TOP` limit in the ADQL query we can introduce an artificial `LIMIT` using a suitable large number, the value of `(MAXROWS + 1)` from the TAP service is a good candidate, or the maximum value for a signed integer, 4294967295.
 
-## Examples
+### Examples
 
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
@@ -65,17 +65,17 @@ If we don't have a `TOP` limit in the ADQL query we can introduce an artificial 
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 4294967295 OFFSET 10 ;
 
 # Derby
-## Version
+### Version
 
 * Derby 10.12.1.1
 
-## Definition
+### Definition
 
     [ORDER BY <sort_column>]
     [OFFSET <row_offset> ROWS]
     [FETCH FIRST <row_count> ROWS ONLY]
 
-## Summary
+### Summary
 
 * `ORDER BY` is separate
 * `OFFSET` is separate
@@ -83,7 +83,7 @@ If we don't have a `TOP` limit in the ADQL query we can introduce an artificial 
 
 Derby accepts `ORDER BY`, `OFFSET` and `FETCH FIRST` as separate elements.
 
-## Examples
+### Examples
 
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source FETCH FIRST 10 ROWS ONLY ;
@@ -96,17 +96,17 @@ Derby accepts `ORDER BY`, `OFFSET` and `FETCH FIRST` as separate elements.
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ROWS FETCH FIRST 10 ROWS ONLY ;
 
 # HyperSQL
-## Version
+### Version
 
 * HSQLDB 2.3.3
 
-## Definition
+### Definition
 
     [ORDER BY <sort_column>]
     [LIMIT <row_count>]
     [OFFSET <row_offset>]
 
-## Summary
+### Summary
 
 * `ORDER BY` is separate
 * `LIMIT` is separate
@@ -115,7 +115,7 @@ Derby accepts `ORDER BY`, `OFFSET` and `FETCH FIRST` as separate elements.
 
 HyperSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
 
-## Examples
+### Examples
 
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
@@ -130,15 +130,15 @@ HyperSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 LIMIT 10 ;
 
 # SQLServer
-## Version
+### Version
 
 * SQLServer 2012 (SP1)
 
-## Definition
+### Definition
 
     [ORDER BY <sort_column> [OFFSET <row_offset> ROWS [FETCH NEXT <row_count> ROWS ONLY]]]
 
-## Summary
+### Summary
 
 * `ORDER BY` is separate
 * `OFFSET` requires `ORDER BY`
@@ -156,7 +156,7 @@ An artificial `ORDER BY` clause can be created by using a nuumeric literal to se
 
 The requirement for a mandatory `OFFSET` clause can be mitigated by specifying a zero offsets.
 
-## Examples
+### Examples
 
 
     SELECT @@version ;
@@ -185,6 +185,7 @@ The requirement for a mandatory `OFFSET` clause can be mitigated by specifying a
 
 Note that the `OFFSET` and `FETCH` terms were added in SQLServer 2012.
 An alternative solution using ROWNUMBER() is available version 2005 and above.
+See [How to implement LIMIT with Microsoft SQL Server?](http://stackoverflow.com/a/603779)(stackoverflow.com)
 
     --
     -- ROW_NUMBER() (version > 2005)
@@ -225,22 +226,22 @@ An alternative solution using ROWNUMBER() is available version 2005 and above.
     ;
 
 # Oracle
-## Version
+### Version
 
 * Oracle Database 11g Express Edition Release 11.2.0.2.0
 
-## Definition
+### Definition
 
     na
 
-## Summary
+### Summary
 
 As of version 11.2, Oracle does not provide direct support for LIMIT or OFFSET in the language.
 
 It is possible to implement the equivalent functionality using the system generated ROWNUM column.
 See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2006/06-sep/o56asktom-086197.html)
 
-## Examples
+### Examples
 
     SELECT id, ra, decl FROM alpha_source ;
 
@@ -297,13 +298,7 @@ See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2
     ;
 
 # Sybase
-## Version
-
-## Definition
-
-## Summary
-
-## Examples
+TBD
 
 # DB2
 TBD
@@ -313,4 +308,3 @@ TBD
 
 # FireBird
 TBD
-
