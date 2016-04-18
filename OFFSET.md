@@ -1,6 +1,9 @@
-# OFFSET
 Tests to verify that we can implement OFFSET on each of the platforms.
-## PostgreSQL
+# PostgreSQL
+## Version
+
+* PostgreSQL 9.4.7
+
 ## Definition
 
     [ORDER BY <sort_column>]
@@ -9,13 +12,13 @@ Tests to verify that we can implement OFFSET on each of the platforms.
 
 ## Summary
 
-* `[ORDER BY <sort_column>]` is separate
-* `[LIMIT <row_count>]` is separate
-* `[OFFSET <row_offset>]` is separate
+* `ORDER BY` is separate
+* `LIMIT` is separate
+* `OFFSET` is separate
 
-PostgreSQL accepts 'ORDER BY', 'LIMIT' and 'OFFSET' as separate elements.
+PostgreSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
 
-## Examples
+### Examples
 
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
@@ -27,20 +30,27 @@ PostgreSQL accepts 'ORDER BY', 'LIMIT' and 'OFFSET' as separate elements.
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ;
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 10 OFFSET 10 ;
 
-## MySQL/MariaDB
-### Definition
+# MySQL/MariaDB
+## Versions
+
+* MySQL 5.6.29
+* MariaDB 10.0.23
+
+## Definition
 
     [ORDER BY <sort_column>]
     [LIMIT <row_count> [OFFSET <row_offset>]]
 
-### Summary
+## Summary
 
-* `[ORDER BY <sort_column>]` is separate
-* `[OFFSET <row_offset>]` requires `[LIMIT <row_count>]`
+* `ORDER BY` is separate
+* `OFFSET` requires `LIMIT`
 
-Both MySQL and MariaDB support `OFFSET`, as part of the `LIMIT` clause. If we don't have a `TOP` limit in the ADQL query we can introduce an artificial `LIMIT` using a suitable large number, the value of `(MAXROWS + 1)` from the TAP service is a good candidate, or the maximum value for a signed integer, 4294967295.
+Both MySQL and MariaDB support `OFFSET`, as part of the `LIMIT` clause.
 
-### Examples
+If we don't have a `TOP` limit in the ADQL query we can introduce an artificial `LIMIT` using a suitable large number, the value of `(MAXROWS + 1)` from the TAP service is a good candidate, or the maximum value for a signed integer, 4294967295.
+
+## Examples
 
     SELECT id, ra, decl FROM alpha_source ;
     SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
@@ -54,12 +64,253 @@ Both MySQL and MariaDB support `OFFSET`, as part of the `LIMIT` clause. If we do
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 10 OFFSET 10 ;
     SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 4294967295 OFFSET 10 ;
 
-## HSQLDB
+# Derby
+## Version
 
-## Derby
+* Derby 10.12.1.1
 
-## SQLServer
+## Definition
 
-## Oracle
+    [ORDER BY <sort_column>]
+    [OFFSET <row_offset> ROWS]
+    [FETCH FIRST <row_count> ROWS ONLY]
 
-## Sybase
+## Summary
+
+* `ORDER BY` is separate
+* `OFFSET` is separate
+* `FETCH FIRST` is separate
+
+Derby accepts `ORDER BY`, `OFFSET` and `FETCH FIRST` as separate elements.
+
+## Examples
+
+    SELECT id, ra, decl FROM alpha_source ;
+    SELECT id, ra, decl FROM alpha_source FETCH FIRST 10 ROWS ONLY ;
+    SELECT id, ra, decl FROM alpha_source OFFSET 10 ROWS ;
+    SELECT id, ra, decl FROM alpha_source OFFSET 10 ROWS FETCH FIRST 10 ROWS ONLY ;
+
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC FETCH FIRST 10 ROWS ONLY ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ROWS ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ROWS FETCH FIRST 10 ROWS ONLY ;
+
+# HyperSQL
+## Version
+
+* HSQLDB 2.3.3
+
+## Definition
+
+    [ORDER BY <sort_column>]
+    [LIMIT <row_count>]
+    [OFFSET <row_offset>]
+
+## Summary
+
+* `ORDER BY` is separate
+* `LIMIT` is separate
+* `OFFSET` is separate
+* `LIMIT` and `OFFSET` can be in any order
+
+HyperSQL accepts `ORDER BY`, `LIMIT` and `OFFSET` as separate elements.
+
+## Examples
+
+    SELECT id, ra, decl FROM alpha_source ;
+    SELECT id, ra, decl FROM alpha_source LIMIT 10 ;
+    SELECT id, ra, decl FROM alpha_source OFFSET 10 ;
+    SELECT id, ra, decl FROM alpha_source LIMIT 10 OFFSET 10 ;
+    SELECT id, ra, decl FROM alpha_source OFFSET 10 LIMIT 10 ;
+
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 10 ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC LIMIT 10 OFFSET 10 ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 LIMIT 10 ;
+
+# SQLServer
+## Version
+
+* SQLServer 2012 (SP1)
+
+## Definition
+
+    [ORDER BY <sort_column> [OFFSET <row_offset> ROWS [FETCH NEXT <row_count> ROWS ONLY]]]
+
+## Summary
+
+* `ORDER BY` is separate
+* `OFFSET` requires `ORDER BY`
+* `FETCH NEXT` requires `OFFSET`
+
+SQLserver implements `ORDER BY`, `OFFSET` and `FETCH NEXT` as parts of a single construct.
+
+A query can have `ORDER BY` on its own, but `OFFSET` can only be used with an `ORDER BY` clause, and `FETCH NEXT` can only be used with both an `ORDER BY` and `OFFSET` clauses.
+
+* `ORDER BY 1` is allowed
+
+An artificial `ORDER BY` clause can be created by using a nuumeric literal to select the sort column by number rather than by name.  
+
+* `OFFSET 0` is allowed
+
+The requirement for a mandatory `OFFSET` clause can be mitigated by specifying a zero offsets.
+
+## Examples
+
+
+    SELECT @@version ;
+
+    -- Microsoft SQL Server 2012 (SP1) - 11.0.3000.0 (X64) 
+    -- Oct 19 2012 13:38:57 
+    -- Copyright (c) Microsoft Corporation
+    -- Enterprise Edition (64-bit) on Windows NT 6.0 <X64> (Build 6002: Service Pack 2)
+
+
+    SELECT id, ra, decl FROM alpha_source ;
+    SELECT TOP 10 id, ra, decl FROM alpha_source ;
+
+    --
+    -- OFFSET/FETCH (version >= 2012)
+    -- http://stackoverflow.com/a/25874124
+    SELECT id, ra, decl FROM alpha_source ORDER BY 1 OFFSET 10 ROWS ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY 1 OFFSET 10 ROWS ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY 1 OFFSET  0 ROWS FETCH NEXT 10 ROWS ONLY ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY 1 OFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY ;
+
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ROWS ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ROWS ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET  0 ROWS FETCH NEXT 10 ROWS ONLY ;
+    SELECT id, ra, decl FROM alpha_source ORDER BY id DESC OFFSET 10 ROWS FETCH NEXT 10 ROWS ONLY ;
+
+Note that the `OFFSET` and `FETCH` terms were added in SQLServer 2012.
+An alternative solution using ROWNUMBER() is available version 2005 and above.
+
+    --
+    -- ROW_NUMBER() (version > 2005)
+    -- http://stackoverflow.com/a/603779
+    SELECT
+        id, ra, decl
+    FROM
+        (
+        SELECT
+            query.*,
+            ROW_NUMBER() OVER (ORDER BY query.id) AS _row
+        FROM
+            (
+            SELECT
+                id, ra, decl
+            FROM
+                alpha_source
+            ) AS query
+        ) AS wrapper
+    WHERE
+        _row BETWEEN 10 AND 20
+    ;
+
+    --
+    -- ROW_NUMBER() (version > 2005)
+    SELECT
+        id, ra, decl
+    FROM
+        (
+        SELECT
+            id, ra, decl,
+            ROW_NUMBER() OVER (ORDER BY id) AS _row
+        FROM
+            alpha_source
+        ) AS wrapped
+    WHERE
+        _row BETWEEN 10 AND 20
+    ;
+
+# Oracle
+## Version
+
+* Oracle Database 11g Express Edition Release 11.2.0.2.0
+
+## Definition
+
+    na
+
+## Summary
+
+As of version 11.2, Oracle does not provide direct support for LIMIT or OFFSET in the language.
+
+It is possible to implement the equivalent functionality using the system generated ROWNUM column.
+See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2006/06-sep/o56asktom-086197.html)
+
+## Examples
+
+    SELECT id, ra, decl FROM alpha_source ;
+
+    SELECT
+        id, ra, decl
+    FROM
+        (
+        SELECT id, ra, decl FROM alpha_source
+        )
+    WHERE ROWNUM <= 10
+    ;
+
+
+    SELECT
+        id, ra, decl
+    FROM
+        (
+        SELECT
+            id, ra, decl, ROWNUM as rn
+        FROM
+            (
+            SELECT id, ra, decl FROM alpha_source
+            )
+        WHERE
+            ROWNUM <= 20
+        )
+    WHERE rn > 10
+    ;
+
+    SELECT
+        id, ra, decl
+    FROM
+        (
+        SELECT
+            id, ra, decl, ROWNUM as rn
+        FROM
+            alpha_source
+        WHERE
+            ROWNUM <= 20
+        )
+    WHERE rn > 10
+    ;
+
+    SELECT
+        id, ra, decl
+    FROM
+        (
+        SELECT
+            id, ra, decl, ROWNUM as rn
+        FROM
+            alpha_source
+        )
+    WHERE rn > 10 AND rn <= 20
+    ;
+
+# Sybase
+## Version
+
+## Definition
+
+## Summary
+
+## Examples
+
+# DB2
+TBD
+
+# SQLite
+TBD
+
+# FireBird
+TBD
+
