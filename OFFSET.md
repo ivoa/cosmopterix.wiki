@@ -1,16 +1,16 @@
 Tests to verify that we can implement OFFSET on each of the platforms.
 # PostgreSQL
-## Version
+### Version
 
 * PostgreSQL 9.4.7
 
-## Definition
+### Definition
 
     [ORDER BY <sort_column>]
     [LIMIT <row_count>]
     [OFFSET <row_offset>]
 
-## Summary
+### Summary
 
 * `ORDER BY` is separate
 * `LIMIT` is separate
