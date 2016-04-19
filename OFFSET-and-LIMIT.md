@@ -1,4 +1,4 @@
-Tests to check how OFFSET and LIMIT are implemented on each of the platforms, and verification that it will be possible to implement the syntax proposed in ADQL 2.1.
+Tests to check how OFFSET and LIMIT are implemented on each of the platforms, and to verify that it will be possible to implement the syntax proposed in ADQL 2.1.
 
 # ADQL
 ### Version
