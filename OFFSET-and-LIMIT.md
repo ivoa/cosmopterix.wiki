@@ -1,4 +1,21 @@
-Tests to verify that we can implement OFFSET on each of the platforms.
+Tests to check how OFFSET and LIMIT are implemented on each of the platforms, and verification that it will be possible to implement the syntax proposed in ADQL 2.1.
+
+# ADQL
+### Version
+* ADQL 2.1
+### Definition
+
+    [ORDER BY <sort_column>]
+    [OFFSET <row_offset>]
+
+### Summary
+* `ORDER BY` is separate
+* `OFFSET` is separate
+
+The current proposal is to add `OFFSET` to ADQL as a separate element, not linked to the `ORDER BY` clause.
+
+The current plan is to use the existing `TOP` element to limit the number of rows, and use a combination of `TOP` and `OFFSET` to provide pagination.
+
 # PostgreSQL
 ### Version
 * PostgreSQL 9.4.7
