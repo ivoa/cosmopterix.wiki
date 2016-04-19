@@ -3,8 +3,8 @@ Tests to check how OFFSET and LIMIT are implemented on each of the platforms, an
 # ADQL
 ### Version
 * ADQL 2.1
-### Definition
 
+### Definition
     [ORDER BY <sort_column>]
     [OFFSET <row_offset>]
 
@@ -21,7 +21,6 @@ The current plan is to use the existing `TOP` element to limit the number of row
 * PostgreSQL 9.4.7
 
 ### Definition
-
     [ORDER BY <sort_column>]
     [LIMIT <row_count>]
     [OFFSET <row_offset>]
