@@ -287,14 +287,8 @@ See [Pagination using ROWNUM] (http://www.oracle.com/technetwork/issue-archive/2
     WHERE rn > 10 AND rn <= 20
     ;
 
-# Sybase
-TBD
-
-# DB2
-TBD
-
-# SQLite
-TBD
-
-# FireBird
-TBD
+# TBD
+* Sybase
+* DB2
+* SQLite
+* FireBird
