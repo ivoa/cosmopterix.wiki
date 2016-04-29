@@ -32,44 +32,44 @@ The current proposal is to use the existing `TOP` element to limit the number of
 
 Draft of SQL-2011 specification (Part 2: Foundation (SQL/Foundation))
 
-> A <query expression> can contain an optional <order by clause>.
-> The ordering of the rows of the table specified by the <query expression>
-> is guaranteed only for the <query expression> that immediately contains
-> the <order by clause>.
+> A &lt;query expression> can contain an optional &lt;order by clause>.
+> The ordering of the rows of the table specified by the &lt;query expression>
+> is guaranteed only for the &lt;query expression> that immediately contains
+> the &lt;order by clause>.
 > 
-> A <query expression> can also optionally contain a <result offset clause>,
+> A &lt;query expression> can also optionally contain a &lt;result offset clause>,
 > which may limit the cardinality of the derived table by removing a
 > specified number of rows from the beginning of the derived table.
 > 
-> If a <query expression> contains both an <order by clause> and a
-> <result offset clause>, then the rows in the derived table are first sorted
-> according to the <order by clause> and then limited by dropping the number
-> of rows specified in the <result offset clause> from the beginning of the
-> result produced by the <query expression>.
+> If a &lt;query expression> contains both an &lt;order by clause> and a
+> &lt;result offset clause>, then the rows in the derived table are first sorted
+> according to the &lt;order by clause> and then limited by dropping the number
+> of rows specified in the &lt;result offset clause> from the beginning of the
+> result produced by the &lt;query expression>.
 > 
-> If the cardinality of the result of an evaluation of a <query expression>
-> is less than the offset value specified by a <result offset clause>,
+> If the cardinality of the result of an evaluation of a &lt;query expression>
+> is less than the offset value specified by a &lt;result offset clause>,
 > then the derived table is empty.
 > 
-> A <query expression> can also optionally contain a <fetch first clause>,
+> A &lt;query expression> can also optionally contain a &lt;fetch first clause>,
 > which may limit the cardinality of the derived table.
 > 
-> If a <query expression> contains both an <order by clause> and a
-> <fetch first clause>, then the rows in the derived table are first sorted
-> according to the <order by clause> and then limited to the number of
-> rows specified in the <fetch first clause>.
+> If a &lt;query expression> contains both an &lt;order by clause> and a
+> &lt;fetch first clause>, then the rows in the derived table are first sorted
+> according to the &lt;order by clause> and then limited to the number of
+> rows specified in the &lt;fetch first clause>.
 > 
-> The <fetch first clause> may specify this limit either as an exact number
+> The &lt;fetch first clause> may specify this limit either as an exact number
 > of rows, or as a percentage.
 > 
 > In addition, if WITH TIES is specified, then any peers of retained rows
-> are also retained in the result. A <query expression> may contain both
-> a <result offset clause> and a <fetch first clause>, in which case the
-> <result offset clause> is applied first, followed by the <fetch first clause>.
+> are also retained in the result. A &lt;query expression> may contain both
+> a &lt;result offset clause> and a &lt;fetch first clause>, in which case the
+> &lt;result offset clause> is applied first, followed by the &lt;fetch first clause>.
 > 
-> If the cardinality of the result of an evaluation of a <query expression>
-> is less than the limit specified by a <fetch first clause>, then the
-> <fetch first clause> has no effect on the derived table.
+> If the cardinality of the result of an evaluation of a &lt;query expression>
+> is less than the limit specified by a &lt;fetch first clause>, then the
+> &lt;fetch first clause> has no effect on the derived table.
 
 
 
