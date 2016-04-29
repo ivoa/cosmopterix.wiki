@@ -18,19 +18,18 @@ The current proposal is to add `OFFSET` to ADQL as a separate element, but not t
 
 The current proposal is to use the existing `TOP` element to limit the number of rows, and use a combination of `TOP` and `OFFSET` to provide pagination.
 
-
 # SQL
 ### Version
 * SQL 2011
 
 ### Definition
-    [ORDER BY <sort_column>]
-    [OFFSET <row_offset>]
-    [FETCH FIRST <row_limit> ROWS ]
+    [ORDER BY <sort specification list>]
+    [OFFSET <offset row count> {ROW | ROWS}]
+    [FETCH FIRST <fetch first quantity> {ROW | ROWS} ]
 
 ### Summary
 
-Draft of SQL-2011 specification (Part 2: Foundation (SQL/Foundation))
+Text from SQL-2011 (draft) specification (Part 2: Foundation (SQL/Foundation))
 
 > A &lt;query expression> can contain an optional &lt;order by clause>.
 > The ordering of the rows of the table specified by the &lt;query expression>
