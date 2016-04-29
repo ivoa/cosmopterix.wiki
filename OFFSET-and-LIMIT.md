@@ -14,9 +14,9 @@ Tests to check how OFFSET and LIMIT are implemented on each of the platforms, an
 * `ORDER BY` is separate
 * `OFFSET` is separate
 
-The current proposal is to add `OFFSET` to ADQL as a separate element, not linked to the `ORDER BY` clause.
+The current proposal is to add `OFFSET` to ADQL as a separate element, but not to link it with the `TOP` or `ORDER BY` clauses.
 
-The current plan is to use the existing `TOP` element to limit the number of rows, and use a combination of `TOP` and `OFFSET` to provide pagination.
+The current proposal is to use the existing `TOP` element to limit the number of rows, and use a combination of `TOP` and `OFFSET` to provide pagination.
 
 # PostgreSQL
 ### Version
