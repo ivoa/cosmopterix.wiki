@@ -5,10 +5,12 @@ Tests to check how OFFSET and LIMIT are implemented on each of the platforms, an
 * ADQL 2.1
 
 ### Definition
+    [TOP <row_limit>]
     [ORDER BY <sort_column>]
     [OFFSET <row_offset>]
 
 ### Summary
+* `TOP` is separate
 * `ORDER BY` is separate
 * `OFFSET` is separate
 
