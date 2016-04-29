@@ -18,6 +18,61 @@ The current proposal is to add `OFFSET` to ADQL as a separate element, but not t
 
 The current proposal is to use the existing `TOP` element to limit the number of rows, and use a combination of `TOP` and `OFFSET` to provide pagination.
 
+
+# SQL
+### Version
+* SQL 2011
+
+### Definition
+    [ORDER BY <sort_column>]
+    [OFFSET <row_offset>]
+    [FETCH FIRST <row_limit> ROWS ]
+
+### Summary
+
+Draft of SQL-2011 specification (Part 2: Foundation (SQL/Foundation))
+
+> A <query expression> can contain an optional <order by clause>.
+> The ordering of the rows of the table specified by the <query expression>
+> is guaranteed only for the <query expression> that immediately contains
+> the <order by clause>.
+> 
+> A <query expression> can also optionally contain a <result offset clause>,
+> which may limit the cardinality of the derived table by removing a
+> specified number of rows from the beginning of the derived table.
+> 
+> If a <query expression> contains both an <order by clause> and a
+> <result offset clause>, then the rows in the derived table are first sorted
+> according to the <order by clause> and then limited by dropping the number
+> of rows specified in the <result offset clause> from the beginning of the
+> result produced by the <query expression>.
+> 
+> If the cardinality of the result of an evaluation of a <query expression>
+> is less than the offset value specified by a <result offset clause>,
+> then the derived table is empty.
+> 
+> A <query expression> can also optionally contain a <fetch first clause>,
+> which may limit the cardinality of the derived table.
+> 
+> If a <query expression> contains both an <order by clause> and a
+> <fetch first clause>, then the rows in the derived table are first sorted
+> according to the <order by clause> and then limited to the number of
+> rows specified in the <fetch first clause>.
+> 
+> The <fetch first clause> may specify this limit either as an exact number
+> of rows, or as a percentage.
+> 
+> In addition, if WITH TIES is specified, then any peers of retained rows
+> are also retained in the result. A <query expression> may contain both
+> a <result offset clause> and a <fetch first clause>, in which case the
+> <result offset clause> is applied first, followed by the <fetch first clause>.
+> 
+> If the cardinality of the result of an evaluation of a <query expression>
+> is less than the limit specified by a <fetch first clause>, then the
+> <fetch first clause> has no effect on the derived table.
+
+
+
 # PostgreSQL
 ### Version
 * PostgreSQL 9.4.7
