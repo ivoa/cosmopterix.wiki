@@ -9,11 +9,9 @@ For example:
     WHERE
         ....
 
-What should the column name be in the results ?
-
-Should the response be uniform across the whole of the IVOA ?
-
-If so, should we define the behaviour in the ADQL standard ?
+* What should the column name be in the results ?
+* Should the response be uniform across the whole of the IVOA ?
+* If so, should we define the behaviour in the ADQL standard ?
 
 ## Options
 
