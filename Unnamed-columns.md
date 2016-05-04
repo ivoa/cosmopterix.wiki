@@ -118,7 +118,6 @@ MariaDB and MySQL use the expression as the column name.
     (ra+dec) -> (ra+dec)
 
 * Is there a limit to this .. what if we have a very complex expression ?
-* Can we create table columns with these names (CREATE TABLE probably not, what about SELECT INTO ) ?
 
 ### PostgreSQL
 PostgreSQL uses a special name, `?column?`, to indicate an unnamed column.
@@ -126,7 +125,6 @@ PostgreSQL uses a special name, `?column?`, to indicate an unnamed column.
     -ra -> ?column?
     (ra+dec) -> ?column?
 
-* Can we create table columns with these names (CREATE TABLE probably not, what about SELECT INTO ) ?
 * Can we have duplicate column names in VOTable ?
 
 ### SQL Server 
@@ -135,9 +133,7 @@ SQL Server returns columns with no name.
     -ra -> ''
     (ra+dec) ->  ''
 
-* Can we create table columns with no names (CREATE TABLE probably not, what about SELECT INTO ) ?
 * Can we have unnamed columns in VOTable ?
-
 
 ### TBD
 * Oracle
