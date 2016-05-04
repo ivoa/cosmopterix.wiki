@@ -43,9 +43,7 @@ Each of these has advantages and disadvantages.
 
 The simplest is probably reject the query and require an `AS`. However, we need to be aware of what  issues this might cause for users who may be used to using more forgiving platforms.
 
-Allowing a column with no name may cause issues downstream. What happens when we import the results into an applications like TopCat, or if we importing the VOTable back into another TAP service. If a VO application like TopCat is going to rename unnamed columns anyway, then for consistency should the TAP/ADQL service do the same ?
-
-If we generate names for unnamed columns, then should we use the same algorithm(s) across all of the VO services and applications ?
+Allowing a column with no name may cause issues downstream. What happens when we import the results into an applications like TopCat, or if we importing the VOTable back into another TAP service. If a VO application like TopCat is going to rename unnamed columns anyway, then for consistency should we use the same algorithm(s) across all of the VO services and applications ?
 
 Using a random name generator means the system is lenient on users who don't name all their columns, but at the same time it encourages users to use an `AS` alias to make their results readable.
 
