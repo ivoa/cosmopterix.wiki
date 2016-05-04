@@ -42,22 +42,11 @@ For example:
 * Use the behaviour of TopCat as the basis for the standard.
 
 Each of these has advantages and disadvantages.
-
-* Allow a column with no name
-
+....
 ....
 
-* Allow a column with no name
-* Simple name generator
-* Random name generator
-* Reject the query and require an AS
-* Wrap the expression in quotes
-* Implementation specific naming, i.e. Java object name
 
-
-
-
-## Database platforms
+## Existing behaviour
 
 The default behaviour on each of the platforms in Cosmopterix is as follows:
 
