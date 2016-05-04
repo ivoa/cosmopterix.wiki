@@ -43,17 +43,15 @@ For example:
 
 Each of these has advantages and disadvantages.
 
-The simplest is probably reject the query and require an `AS`. The problem with this approach is how many issues will this cause for our existing users who are used to using more forgiving platforms.  
+The simplest is probably reject the query and require an `AS`. However, we need to be aware of what  issues this might cause for users who may be used to using more forgiving platforms.
 
-Allowing a column with no name may cause issues downstream. Does VOTable allow `FIELD`a with no name ? What happens when we import the results into an applications like TopCat, or if we importing the VOTable back into another TAP service.
+Allowing a column with no name may cause issues downstream. What happens when we import the results into an applications like TopCat, or if we importing the VOTable back into another TAP service. If a VO application like TopCat is going to rename unnamed columns anyway, then for consistency should the TAP/ADQL service do the same ?
 
-If a downstream VO application like TopCat is going to rename empty columns, then should the TAP/ADQL service do the same ?
+If we generate names for unnamed columns, then should we use the same algorithm(s) across all of the VO services and applications ?
 
-If we rename empty columns, then should we use the same algorithm(s) across all of the VO services and applications ?
+Using a random name generator means the system is lenient on users who don't name all their columns, but at the same time it encourages users to use an `AS` alias to make their results readable.
 
-Using a random name generator means the system is lenient on users who don't name expressions, but at the same time it encourages users to use an `AS` alias to make their results readable.
-
-Using a systematic name generator such as 'COL_n' works for a single query and result table. However, if we take the results of our initial query and combine them in a new query, the naming scheme can work against us.
+Using a systematic name generator such as 'COL_n' works for a single query and result table. However, if we take the results of our initial query and combine them in a new query, the naming scheme can start to work against us.
 
 If our initial query produces a column called `COL_1`:
 
@@ -74,7 +72,7 @@ If we run a new query on the results from the first query:
     WHERE
         ....
 
-We either get a duplicate `COL_1`, or we get `COL_2` in the first column and `COL_1` in the second, or we start to create derived names such as `COL_1_1` for the first column.
+We either two columns called `COL_1`, or we get `COL_2` in the first column and `COL_1` in the second, or we have to start creating derived names such as `COL_1_1` for the first column.
 
 Using the expression as the column name was a popular options with our scientists, particularly for simple examples like `ra / 2`, as it provides a simple mechanism for showing the history of where a calculated value came from.
 
