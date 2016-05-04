@@ -15,38 +15,38 @@ Should the response be uniform across the whole of the IVOA ?
 
 If so, should we define the behaviour in the ADQL standard ?
 
-Options:
+## Options
 
-1 Allow a column with no name
+* Allow a column with no name
 
     ra / 2 => ''
 
-1 Simple name generator
+* Simple name generator
 
     ra / 2 => 'COL_1'
 
-1 Random name generator
+* Random name generator
 
     ra / 2 => 'ahblwwnbtm'
 
-1 Reject the query and require an AS
+* Reject the query and require an AS
 
     ra / 2 => AS xyz
 
-1 Wrap the expression in quotes
+* Wrap the expression in quotes
 
    ra / 2 => "ra / 2"
 
-1 Implementation specific naming, i.e. Java object name
+* Implementation specific naming, i.e. Java object name
 
     ra / 2 => net.sf.jsqlparser.expression.InverseExpression@8cae..
 
-1 Do what TopCat does
+* Use the behaviour of TopCat as the basis for the standard.
 
-    Adopt the behaviour of TopCat as the standard.
 
 Each of these has advantages and disadvantages.
 
+### Allow a column with no name
 
 
 
