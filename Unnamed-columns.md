@@ -39,8 +39,6 @@ For example:
 
     ra / 2 => net.sf.jsqlparser.expression.InverseExpression@8cae..
 
-* Use the behaviour of TopCat as the basis for the standard.
-
 Each of these has advantages and disadvantages.
 
 The simplest is probably reject the query and require an `AS`. However, we need to be aware of what  issues this might cause for users who may be used to using more forgiving platforms.
