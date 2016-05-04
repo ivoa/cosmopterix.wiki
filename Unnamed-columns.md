@@ -62,6 +62,7 @@ The default behaviour on each of the platforms in Cosmopterix is as follows:
 
 ### SQL Server 
 
-   -ra -> No column name
-   (ra+dec) ->  No column name
+    -ra -> No column name
+
+    (ra+dec) ->  No column name
 
