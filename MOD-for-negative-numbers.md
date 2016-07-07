@@ -1,5 +1,13 @@
 A set of tests to see how the database platforms handle negative values for the modulo function.
 
+In response to a question raised on the mailing list.
+http://mail.ivoa.net/pipermail/dal/2016-July/007551.html
+
+> A quick search in the SQL standard discussions online seems to point out
+> that A%B=R is valid with R having the same sign as A and ABS(R) being
+> smaller than ABS(B), plus the counter check that A=B*K+R where K is some
+> integer value (out of A/B).
+
 ## PostgreSQL
 
 PostgreSQL requires both parameters to be integers.
@@ -95,3 +103,36 @@ Apache Derby requires both parameters to be integers.
 |  8 | 7.0 | 2 | -2 | 2 | -2 |
 |  9 | 8.0 | 3 | -3 | 3 | -3 |
 | 10 | 9.0 | 4 | -4 | 4 | -4 |
+
+## HyperSQL
+
+HyperSQL produces the same results as well.
+
+    SELECT
+        id,
+        decl,
+        mod( decl,  5),
+        mod(-decl,  5),
+        mod( decl, -5),
+        mod(-decl, -5)
+    FROM
+        alpha_source
+    WHERE
+        id >= 0
+    AND
+        id <= 10
+    ;
+
+| ID | DECL | C3 | C4 | C5 | C6|
+|---:|-----:|----:|----:|----:|---:|
+|  0 |  0.0E0 | 0 |  0 | 0 |  0
+|  1 |  1.0E0 | 1 | -1 | 1 | -1
+|  2 |  2.0E0 | 2 | -2 | 2 | -2
+|  3 |  3.0E0 | 3 | -3 | 3 | -3
+|  4 |  4.0E0 | 4 | -4 | 4 | -4
+|  5 |  5.0E0 | 0 |  0 | 0 |  0
+|  6 |  6.0E0 | 1 | -1 | 1 | -1
+|  7 |  7.0E0 | 2 | -2 | 2 | -2
+|  8 |  8.0E0 | 3 | -3 | 3 | -3
+|  9 |  9.0E0 | 4 | -4 | 4 | -4
+| 10 | 10.0E0 | 0 |  0 | 0 |  0
