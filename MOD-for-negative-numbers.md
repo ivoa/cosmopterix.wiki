@@ -19,6 +19,7 @@ PostgreSQL requires both parameters to be integers.
         id <= 10
     ;
 
+
 | id | decl | mod | mod | mod | mod |
 |---:+-----:+----:+----:+----:+-----:
 |  1 |    0 |   0 |   0 |   0 |   0 |
@@ -31,3 +32,5 @@ PostgreSQL requires both parameters to be integers.
 |  8 |    7 |   2 |  -2 |   2 |  -2 |
 |  9 |    8 |   3 |  -3 |   3 |  -3 |
 | 10 |    9 |   4 |  -4 |   4 |  -4 |
+
+
