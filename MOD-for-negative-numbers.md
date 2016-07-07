@@ -1,12 +1,13 @@
 A set of tests to see how the database platforms handle negative values for the modulo function.
 
 In response to a question raised on the mailing list.
-http://mail.ivoa.net/pipermail/dal/2016-July/007551.html
 
 > A quick search in the SQL standard discussions online seems to point out
 > that A%B=R is valid with R having the same sign as A and ABS(R) being
 > smaller than ABS(B), plus the counter check that A=B*K+R where K is some
 > integer value (out of A/B).
+http://mail.ivoa.net/pipermail/dal/2016-July/007551.html
+
 
 ## PostgreSQL
 
