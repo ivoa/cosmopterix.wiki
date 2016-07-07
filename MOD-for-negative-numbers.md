@@ -9,7 +9,6 @@ In response to a question raised on the mailing list.
 
 http://mail.ivoa.net/pipermail/dal/2016-July/007551.html
 
-
 ## PostgreSQL
 
 PostgreSQL requires both parameters to be integers.
@@ -108,7 +107,7 @@ Apache Derby requires both parameters to be integers.
 
 ## HyperSQL
 
-HyperSQL produces the same results as well.
+HyperSQL produces the same results.
 
     SELECT
         id,
@@ -138,3 +137,35 @@ HyperSQL produces the same results as well.
 |  8 |  8.0E0 | 3 | -3 | 3 | -3
 |  9 |  9.0E0 | 4 | -4 | 4 | -4
 | 10 | 10.0E0 | 0 |  0 | 0 |  0
+
+## Oracle
+
+Oracle produces the same results.
+
+    SELECT
+        id,
+        decl,
+        mod( decl,  5),
+        mod(-decl,  5),
+        mod( decl, -5),
+        mod(-decl, -5)
+    FROM
+        alpha_source
+    WHERE
+            id >= 0
+        AND
+            id <= 10
+    ;
+
+| ID | DECL | MOD(DECL,5) | MOD(-DECL,5) | MOD(DECL,-5) | MOD(-DECL,-5) |
+|---:|-----:|----:|----:|----:|---:|
+|  1 | 0 | 0 |  0 | 0 |  0 |
+|  2 | 1 | 1 | -1 | 1 | -1 |
+|  3 | 2 | 2 | -2 | 2 | -2 |
+|  4 | 3 | 3 | -3 | 3 | -3 |
+|  5 | 4 | 4 | -4 | 4 | -4 |
+|  6 | 5 | 0 |  0 | 0 |  0 |
+|  7 | 6 | 1 | -1 | 1 | -1 |
+|  8 | 7 | 2 | -2 | 2 | -2 |
+|  9 | 8 | 3 | -3 | 3 | -3 |
+| 10 | 9 | 4 | -4 | 4 | -4 |
