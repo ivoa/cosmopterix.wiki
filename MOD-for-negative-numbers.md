@@ -22,7 +22,7 @@ PostgreSQL requires both parameters to be integers.
 results
 
 | id | decl | mod | mod | mod | mod |
-|---:+-----:+----:+----:+----:+-----:
+|---:|-----:|----:|----:|----:|----:|
 |  1 |    0 |   0 |   0 |   0 |   0 |
 |  2 |    1 |   1 |  -1 |   1 |  -1 |
 |  3 |    2 |   2 |  -2 |   2 |  -2 |
