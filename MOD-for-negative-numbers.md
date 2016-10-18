@@ -169,3 +169,37 @@ Oracle produces the same results.
 |  8 | 7 | 2 | -2 | 2 | -2 |
 |  9 | 8 | 3 | -3 | 3 | -3 |
 | 10 | 9 | 4 | -4 | 4 | -4 |
+
+## SQLServer
+
+SQLServer requires both parameters to be integers.
+
+    SELECT
+        id,
+        decl,
+        CAST( decl AS INTEGER) %  5,
+        CAST(-decl AS INTEGER) %  5,
+        CAST( decl AS INTEGER) % -5,
+        CAST(-decl AS INTEGER) % -5
+    FROM
+        alpha_source
+    WHERE
+        id >= 0
+    AND
+        id <= 10
+    ;
+
+
+| id | decl |    |     |     |    |
+|---:|-----:|---:|----:|----:|---:|
+|  1 | 0.000000 | 0 |  0 | 0 |  0 |
+|  2 | 1.000000 | 1 | -1 | 1 | -1 |
+|  3 | 2.000000 | 2 | -2 | 2 | -2 |
+|  4 | 3.000000 | 3 | -3 | 3 | -3 |
+|  5 | 4.000000 | 4 | -4 | 4 | -4 |
+|  6 | 5.000000 | 0 |  0 | 0 |  0 |
+|  7 | 6.000000 | 1 | -1 | 1 | -1 |
+|  8 | 7.000000 | 2 | -2 | 2 | -2 |
+|  9 | 8.000000 | 3 | -3 | 3 | -3 |
+| 10 | 9.000000 | 4 | -4 | 4 | -4 |
+
