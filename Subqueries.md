@@ -80,5 +80,28 @@ FROM (SELECT from WITH)
 
 # PostgreSQL
 ### Version
-* PostgreSQL 9.4.7
+* PostgreSQL 9.4.7 - PASS
+
+# MySQL/MariaDB
+### Versions
+* MySQL 5.6.29
+* MariaDB 10.0.23
+
+
+# Apache Derby
+### Version
+* Derby 10.12.1.1
+
+
+# HyperSQL
+### Version
+* HSQLDB 2.3.3
+
+# SQLServer
+### Version
+* SQLServer 2012 (SP1)
+
+
+# Oracle
+### Version
 
